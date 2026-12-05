@@ -1,0 +1,181 @@
+{% extends "base_web.html" %}
+{% block head_extra %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Mastrangelo Mesas",
+    "image": "https://mesasmastrangelo.com.ar/fotos/portada+logo.png",
+    "url": "https://mesasmastrangelo.com.ar/",
+    "telephone": "+5493416627943",
+    "email": "{{ email }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "General López 610",
+      "addressLocality": "Villa Gobernador Gálvez",
+      "addressRegion": "Santa Fe",
+      "postalCode": "2124",
+      "addressCountry": "AR"
+    },
+    "sameAs": [
+      "{{ facebook_url }}"
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="hero-media">
+      <img src="{{ hero_image }}" alt="Mesas de madera Mastrangelo en un ambiente cálido" class="hero-img" fetchpriority="high" decoding="async">
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="wrap hero-content">
+      <p class="eyebrow">Madera maciza · Hechas a medida</p>
+      <h1 class="hero-title">Mesas que se viven <span>todos los días</span></h1>
+      <p class="hero-lead">Diseñamos y fabricamos mesas de madera para acompañar reuniones, trabajo y momentos en familia. Cada pieza está hecha con cuidado, en Villa Gobernador Gálvez.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#modelos">Ver modelos</a>
+        <a class="btn btn-secondary" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro strip">
+    <div class="wrap intro-grid">
+      <div class="intro-item">
+        <span class="intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M7 7v10m10-10v10M5 17h14"/></svg>
+        </span>
+        <div>
+          <p class="intro-title">Madera maciza</p>
+          <p class="intro-text">Materiales nobles y terminaciones cuidadas.</p>
+        </div>
+      </div>
+      <div class="intro-item">
+        <span class="intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h10v8H4zM14 10h3l3 3v1h-6v-4z"/><circle cx="8" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>
+        </span>
+        <div>
+          <p class="intro-title">A medida</p>
+          <p class="intro-text">Consultanos por medidas y combinaciones.</p>
+        </div>
+      </div>
+      <div class="intro-item">
+        <span class="intro-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5.6-7 10-7 10z"/></svg>
+        </span>
+        <div>
+          <p class="intro-title">Hechas en familia</p>
+          <p class="intro-text">Fabricación local en Villa Gobernador Gálvez.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="modelos">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Nuestros modelos</p>
+        <h2 class="section-title">Encontrá la mesa para tu espacio</h2>
+        <p class="section-lead">Cada modelo tiene su carácter. Mirá las fotos y consultanos por la medida que necesitás.</p>
+      </div>
+
+      <div class="model-grid">
+        {% for modelo in modelos %}
+        <a class="model-card" href="{{ modelo.url }}">
+          <div class="model-media">
+            {% if modelo.portada %}
+            <img src="{{ modelo.portada.thumb }}" alt="Modelo {{ modelo.nombre }} de mesa de madera" loading="lazy" decoding="async">
+            {% else %}
+            <div class="model-placeholder"></div>
+            {% endif %}
+          </div>
+          <div class="model-body">
+            <p class="model-kicker">Modelo</p>
+            <h3 class="model-name">{{ modelo.nombre }}</h3>
+            <p class="model-desc">{{ modelo.descripcion }}</p>
+            <span class="model-cta">Ver fotos <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  {% if ambientes_generales %}
+  <section class="section section-soft" id="ambientes">
+    <div class="wrap">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">Inspiración</p>
+          <h2 class="section-title">Así se ven en casa</h2>
+          <p class="section-lead">Algunas ideas para imaginar cómo puede quedar tu mesa en distintos ambientes.</p>
+        </div>
+        <p class="illus-note"><span class="illus-badge">Imagen ilustrativa</span> generada con IA</p>
+      </div>
+
+      <div class="ambient-mosaic">
+        {% for foto in ambientes_generales %}
+        <figure class="ambient-card">
+          <button class="ambient-trigger js-lightbox" type="button"
+            data-src="{{ foto.original }}" data-alt="{{ foto.alt }}" data-caption="Imagen ilustrativa · {{ foto.etiqueta }}">
+            <img src="{{ foto.thumb }}" alt="{{ foto.alt }}" loading="lazy" decoding="async">
+            <span class="ambient-tag">Imagen ilustrativa</span>
+          </button>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section">
+    <div class="wrap cta-banner">
+      <div>
+        <p class="eyebrow">Hechas para tu espacio</p>
+        <h2 class="section-title">¿Tenés una medida en mente?</h2>
+        <p class="section-lead">Contanos qué estás buscando y te asesoramos para encontrar la mesa ideal.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <a class="btn btn-primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="btn btn-ghost" href="mailto:{{ email }}">Enviar un mail</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-contact">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Contacto</p>
+        <h2 class="section-title">Hablemos</h2>
+      </div>
+      <div class="contact-grid">
+        <a class="contact-card" href="{{ maps_url }}" target="_blank" rel="noopener">
+          <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.4-7-10a7 7 0 1 1 14 0c0 5.6-7 10-7 10z"/><circle cx="12" cy="11" r="2.7"/></svg></span>
+          <span class="contact-label">Ubicación</span>
+          <span class="contact-value">General López 610, Villa Gdor. Gálvez</span>
+          <span class="contact-action">Ver en el mapa</span>
+        </a>
+        <a class="contact-card" href="tel:{{ phone_tel }}">
+          <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 5.17 12.8 19.8 19.8 0 0 1 2.11 4.14 2 2 0 0 1 4.09 2h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L8.09 10a16 16 0 0 0 5.91 5.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9z"/></svg></span>
+          <span class="contact-label">Teléfono</span>
+          <span class="contact-value">{{ phone_display }}</span>
+          <span class="contact-action">Llamar</span>
+        </a>
+        <a class="contact-card" href="{{ whatsapp_url }}" target="_blank" rel="noopener">
+          <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.2 4.74 1.2h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 16.15h-.01c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.18 8.18 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.82 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.69 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.16-.48-.28z"/></svg></span>
+          <span class="contact-label">WhatsApp</span>
+          <span class="contact-value">{{ phone_display }}</span>
+          <span class="contact-action">Enviar mensaje</span>
+        </a>
+        <a class="contact-card" href="mailto:{{ email }}">
+          <span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg></span>
+          <span class="contact-label">Email</span>
+          <span class="contact-value">{{ email }}</span>
+          <span class="contact-action">Escribir</span>
+        </a>
+      </div>
+    </div>
+  </section>
+{% endblock %}

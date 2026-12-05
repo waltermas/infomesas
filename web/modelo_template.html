@@ -1,0 +1,80 @@
+{% extends "base_web.html" %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="wrap page-hero-inner">
+      <p class="breadcrumb"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <a href="/#modelos">Modelos</a> <span aria-hidden="true">/</span> <span>{{ modelo.nombre }}</span></p>
+      <p class="eyebrow">Modelo</p>
+      <h1 class="page-title">{{ modelo.nombre }}</h1>
+      <p class="page-lead">{{ modelo.descripcion }}</p>
+    </div>
+  </section>
+
+  {% if modelo.ambientes %}
+  <section class="section section-soft">
+    <div class="wrap">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">En ambiente</p>
+          <h2 class="section-title">Así se ve este modelo</h2>
+          <p class="section-lead">Imágenes de referencia para imaginar la mesa en tu espacio.</p>
+        </div>
+        <p class="illus-note"><span class="illus-badge">Imagen ilustrativa</span> generada con IA</p>
+      </div>
+
+      <div class="ambient-mosaic ambient-mosaic-featured">
+        {% for foto in modelo.ambientes %}
+        <figure class="ambient-card">
+          <button class="ambient-trigger js-lightbox" type="button"
+            data-src="{{ foto.original }}" data-alt="{{ foto.alt }}" data-caption="Imagen ilustrativa · {{ modelo.nombre }}">
+            <img src="{{ foto.thumb }}" alt="{{ foto.alt }}" loading="lazy" decoding="async">
+            <span class="ambient-tag">Imagen ilustrativa</span>
+          </button>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">Fotos reales</p>
+          <h2 class="section-title">Nuestros trabajos</h2>
+          <p class="section-lead">Tocá una foto para verla en detalle. Consultanos por medidas, colores y disponibilidad.</p>
+        </div>
+        <p class="count-pill">{{ modelo.cantidad }} foto{% if modelo.cantidad != 1 %}s{% endif %}</p>
+      </div>
+
+      <div class="gallery-grid">
+        {% for foto in modelo.fotos %}
+        <figure class="gallery-card">
+          <button class="gallery-trigger js-lightbox" type="button"
+            data-src="{{ foto.original }}" data-alt="{{ foto.alt }}" data-caption="{{ foto.etiqueta }} · {{ modelo.nombre }}">
+            <img src="{{ foto.thumb }}" alt="{{ foto.alt }}" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="gallery-caption">
+            <span class="gallery-ref">{{ foto.etiqueta }}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap cta-banner cta-banner-compact">
+      <div>
+        <h2 class="section-title">¿Te gusta este modelo?</h2>
+        <p class="section-lead">Escribinos y te contamos opciones de medidas y terminaciones.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <a class="btn btn-primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+        <a class="btn btn-ghost" href="/#modelos">Ver otros modelos</a>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}

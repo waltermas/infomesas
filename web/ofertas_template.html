@@ -1,16 +1,64 @@
 {% extends "base_web.html" %}
-{% block content %}
-<h1 class="display-6 text-center">Ofertas</h1>
 
-{% for oferta in ofertas %}
-<div class="row p-2 text-center">
-	  <a target="_blank" href="/fotos/ofertas/{{oferta}}">
-		  <img src="/fotos/ofertas/{{oferta}}" alt="/fotos/ofertas/{{oferta}}">
-    </a>
-	<p> {{oferta}} </p>
-</div>
-{% endfor %}
+{% block content %}
+  <section class="page-hero">
+    <div class="wrap page-hero-inner">
+      <p class="breadcrumb"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <span>Ofertas</span></p>
+      <p class="eyebrow">Disponibles</p>
+      <h1 class="page-title">Mesas en oferta</h1>
+      <p class="page-lead">Piezas seleccionadas con entrega rápida. Consultanos por precio y disponibilidad.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {% if ofertas %}
+      <div class="section-head section-head-row">
+        <div>
+          <p class="eyebrow">Oportunidades</p>
+          <h2 class="section-title">Disponibles ahora</h2>
+          <p class="section-lead">Tocá una foto para verla en detalle.</p>
+        </div>
+        <p class="count-pill">{{ ofertas|length }} foto{% if ofertas|length != 1 %}s{% endif %}</p>
+      </div>
+
+      <div class="gallery-grid">
+        {% for foto in ofertas %}
+        <figure class="gallery-card">
+          <button class="gallery-trigger js-lightbox" type="button"
+            data-src="{{ foto.original }}" data-alt="{{ foto.alt }}" data-caption="{{ foto.etiqueta }} · Oferta">
+            <img src="{{ foto.thumb }}" alt="{{ foto.alt }}" loading="lazy" decoding="async">
+          </button>
+          <figcaption class="gallery-caption">
+            <span class="gallery-ref">{{ foto.etiqueta }}</span>
+          </figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <p class="eyebrow">Por el momento</p>
+        <h2 class="section-title">No hay ofertas publicadas</h2>
+        <p class="section-lead">Estamos renovando el stock. Escribinos y te contamos qué mesas tenemos disponibles.</p>
+        <div class="empty-actions">
+          <a class="btn btn-primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+          <a class="btn btn-ghost" href="/#modelos">Ver modelos</a>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="wrap cta-banner cta-banner-compact">
+      <div>
+        <h2 class="section-title">¿Buscás algo en especial?</h2>
+        <p class="section-lead">También hacemos mesas a medida. Contanos lo que necesitás.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <a class="btn btn-primary" href="{{ whatsapp_url }}" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
 
 {% endblock %}
-
-<p>consulte al whatsapp 3416627943</p>
